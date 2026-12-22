@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 620 350">
+<defs>
+<linearGradient id="face" x2="0.95" y2="0.35"><stop stop-color="#6b90ba"/><stop offset=".33" stop-color="#deefff"/><stop offset=".55" stop-color="#a4bdd5"/><stop offset=".85" stop-color="#57769c"/><stop offset="1" stop-color="#bed7f0"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#253e5d"/><stop offset=".38" stop-color="#88a9d0"/><stop offset=".63" stop-color="#304767"/><stop offset=".64" stop-color="#132746"/><stop offset="1" stop-color="#537fa8"/></linearGradient>
+<linearGradient id="light" x2="0" y2="1"><stop stop-color="#07ffff" stop-opacity="0"/><stop offset="1" stop-color="#0cfff9" stop-opacity=".63"/></linearGradient>
+<pattern id="lines" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 1H3" stroke="#133c6d" stroke-opacity=".18" stroke-width=".7"/></pattern>
+<g id="plate" stroke="#bce5ff" stroke-width=".8" stroke-linejoin="round">
+<path d="M65 141v18l261 106 205-96v-18L326 247z" fill="url(#edge)"/>
+<path d="M65 141L270 45l261 106-205 96z" fill="url(#face)"/>
+<path d="M65 141L270 45l261 106-205 96z" fill="url(#lines)"/>
+<g fill="#142d50" stroke-width="2"><ellipse cx="116" cy="140" rx="13" ry="6"/><ellipse cx="270" cy="66" rx="13" ry="6"/><ellipse cx="481" cy="151" rx="13" ry="6"/><ellipse cx="326" cy="225" rx="13" ry="6"/></g></g>
+</defs>
+<g stroke="#67d7ff" stroke-width=".8" fill="none" opacity=".55"><path d="M10 127L282 0M8 169L452 350M157 350L616 135M189 0L610 171M65 140v112M531 150v112" stroke-dasharray="5 5"/><path d="M42 219l265 108m49-1 196-92M38 214l7 11m259 95 8 12m40-12 7 11m190-103 6 11"/></g>
+<use xlink:href="#plate" y="52"/><use xlink:href="#plate" y="26"/><use xlink:href="#plate"/>
+<path d="M198 102l36 9 7 10 27 3 7 12 28 3 7 9 14 1 9 12 31 5 11 10 40 9-39-5-17-11-30-5-10-11-15-1-3-8-31-4-5-12-28-4-6-10z" fill="#14243d"/>
+<path d="M269 138l-23 6-7 9-21 4 19-6 6-9 25-8m63 27 9-9 22-2 8-8-7 10-21 2-8 11" fill="#14243d"/>
+<path d="M159 179V69l205-96V83z" fill="url(#light)"/><path d="M159 179L364 83" stroke="#0effff" stroke-width="9" opacity=".43"/><path d="M159 179L364 83" stroke="white" stroke-width="2.5"/>
+<g fill="none" stroke="#ff784c" stroke-width="3"><path d="M283 133v-13h15m26 0h15v13m0 26v13h-15m-26 0h-15v-13"/></g>
+<path d="M339 120L410 46h124" stroke="#ffb084" fill="none"/><circle cx="410" cy="46" r="3" fill="#ff965d"/>
+<text x="418" y="36" fill="#ffbf96" font-family="monospace" font-size="14">DEFECT  /  01</text>
+</svg>
