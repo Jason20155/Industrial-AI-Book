@@ -78,6 +78,8 @@ def load_dataset(config: dict[str, Any]) -> pd.DataFrame:
         nrows=int(config["max_rows"]),
     )
     labels = frame[LABEL_COLUMNS].to_numpy()
+    if not np.isin(labels, [0, 1]).all():
+        raise ValueError("独热标签只能包含0或1")
     if not np.all(labels.sum(axis=1) == 1):
         raise ValueError("每条样本必须且只能对应一种缺陷")
     frame["fault_class"] = labels.argmax(axis=1)

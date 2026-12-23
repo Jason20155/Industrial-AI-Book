@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s), main=$('main'), modal=$('dialog')
 const pad=n=>String(n).padStart(2,'0')
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const alg=['标签解码','分层划分','特征标准化','随机过采样','主成分分析 PCA','类别权重','候选模型','模型训练与比较','公共计算流程']
-const hints=['将七列独热标签转为类别编号，再统计各类频数。解码函数见公共计算流程。','先分出测试集，再按剩余样本量换算验证比例。两次划分均按类别分层。','这里用全体样本演示尺度变换。模型训练时，缩放器只在训练数据上拟合。','只复制训练集中的少数类样本。验证集和测试集保留原始类别比例。','标准化后取三个主成分，比较它们各自解释的方差比例。','按类别频数的倒数计算权重。与过采样同时使用时要留意采样后的类别频数。','列出四类候选模型。具体构造参数见公共计算流程中的 candidates。','在相同验证集上计算宏平均 F₁，保存得分最高的模型。','查看标签转换、数据划分、采样、模型定义及独立测试的共同实现。']
+const hints=['将七列独热标签转为类别编号，再统计各类频数。先检查每个元素是否为0或1，再检查每行是否恰好有一个1。','先分出测试集，再按剩余样本量换算验证比例。两次划分均按类别分层。','只计算训练集均值和标准差，在验证集和测试集复用同一组参数。','只复制训练集中的少数类样本。验证集和测试集保留原始类别比例。','标准化后取三个主成分，比较它们各自解释的方差比例。','按类别频数的倒数计算权重。与过采样同时使用时要留意采样后的类别频数。','构造四条分类流水线，比较特征缩放、惩罚系数、树数和学习率的作用。','在相同验证集上计算宏平均 F₁，保存得分最高的模型。','查看标签转换、数据划分、采样、模型定义及独立测试的共同实现。']
 const rows=books.flatMap(b=>b.items.map(p=>({...p,b})))
 const nav={home:'首页',learn:'原理图解',code:'算法源码',results:'实验结果',projects:'项目目录',files:'下载'}
 const arrow=' <span aria-hidden="true">→</span>'
@@ -36,7 +36,7 @@ function reader(view,n){
  const summary=c&&stats['独立算法/'+file.slice(0,-3)+'/summary.json']
  return chapter(view)+`<div class="reader"><aside>${names.map((t,i)=>`<a href="#${view}/${i+1}" class="${n===i?'on':''}">${pad(i+1)}　${t}</a>`).join('')}</aside><article>
  <h2>${pics?'图 6.'+(n+1):n===8?'项目 06':'算法 '+pad(n+1)}　${names[n]}</h2>
- ${pics?picture('fig'+(n+1)+'.webp',f.title)+'<p>'+esc(f.body||'图6.2中，同一处划痕被复制多次。若原图用于训练而副本用于测试，模型只需认出见过的划痕，就可能取得虚高的测试成绩。应先按工件划分数据，再在训练集内复制样本。')+'</p>':`<p>${hints[n]}</p><div class="bar"><b>${file}</b><button id="copy">复制代码</button><a download href="${file}">下载 .py</a></div><pre class="syntax">${c.html}</pre>${summary?'<h3>运行结果</h3><pre>'+esc(JSON.stringify(summary,null,2))+'</pre>':''}<a href="#files">完整程序与运行说明 →</a>`}
+ ${pics?picture('fig'+(n+1)+'.webp',f.title)+'<p>'+esc(f.body||'图6.2中，同一处划痕被复制多次。若原图用于训练而副本用于测试，模型只需认出见过的划痕，就可能取得虚高的测试成绩。应先按工件划分数据，再在训练集内复制样本。')+'</p>':`<p>${hints[n]}</p>${n<8?'<p>解压完整项目包，进入 cases/case_06_imbalanced_fault_classification，在 PowerShell 中运行</p><pre>python algorithms/'+file+' --config configs/public.yaml</pre>':''}<div class="bar"><b>${file}</b><button id="copy">复制代码</button><a download href="${file}">下载 .py</a></div><pre class="syntax">${c.html}</pre>${summary?'<h3>运行结果</h3><pre>'+esc(JSON.stringify(summary,null,2))+'</pre>':''}<a href="#files">完整程序与运行说明 →</a>`}
  <div class="steps">${n>0?'<a href="#'+view+'/'+n+'">← 上一项</a>':''}${n+1<names.length?'<a href="#'+view+'/'+(n+2)+'">下一项 →</a>':''}</div></article></div>`
 }
 
